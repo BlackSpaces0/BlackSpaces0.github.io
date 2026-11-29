@@ -2,6 +2,8 @@
 
 Los archivos JSON se sirven junto al sitio. Sus descripciones y enlaces son material educativo, no una recomendación de uso. Verifica la licencia, el estado de mantenimiento y la documentación del proyecto original antes de adoptarlo.
 
+782 herramientas y 1.117 términos en los catálogos JSON; la interfaz suma entradas integradas y muestra 811 herramientas y 1.152 términos tras quitar repetidos.
+
 ## Herramientas (`tools.json`)
 
 Entradas compiladas y deduplicadas desde estas listas públicas. Se conservan el proyecto fuente y su licencia en cada registro:
@@ -27,4 +29,4 @@ El catálogo no incluye definiciones de INCIBE: no se pudo determinar de forma f
 
 `course.json` contiene el esquema y los títulos de lecciones facilitados por el usuario para los módulos 2–10. Los seis nombres del módulo 1 son propuestas editoriales porque no se proporcionaron títulos oficiales. Las preguntas son ejercicios originales de práctica; no son preguntas oficiales de certificación.
 
-`quiz-bank.json` amplía los quizzes con preguntas educativas originales de FOXSEC. Actualmente contiene 28 preguntas en el módulo 1, 30 en el módulo 2 y 15 en cada módulo del 3 al 10. El examen final selecciona 50 preguntas al azar, cinco por módulo. No se redistribuyen bancos de preguntas oficiales.
+`quiz-bank.json` reúne 178 conceptos de práctica; cada uno se presenta con dos formulaciones, más 2 preguntas iniciales por módulo de `course.json`. El examen final selecciona 50 preguntas al azar, cinco por módulo. No se redistribuyen bancos de preguntas oficiales.
