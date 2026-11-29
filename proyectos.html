@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Mis proyectos · FOXSEC</title>
+<meta name="description" content="Proyectos prácticos de ciberseguridad: hardening de Kali, homelab, laboratorios y herramientas en el navegador.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#150d13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mis proyectos · FOXSEC">
+<meta property="og:description" content="Proyectos prácticos de ciberseguridad: hardening de Kali, homelab, laboratorios y herramientas en el navegador.">
+<meta property="og:url" content="https://blackspaces0.github.io/proyectos.html">
+<meta property="og:image" content="https://blackspaces0.github.io/assets/foxsec-social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#150d13;--sc-low:#1d1319;--sc:#231920;--on-s:#f0dee6;--on-sv:#d4c1ca;--outline:#9d8b95;--outline-v:#4f4048;--p:#ffaed2;--on-p:#5e1139;--secc:#5a3f4d;--on-secc:#ffd8e8;--t:#b6f23c;--tc:#354e00;--on-tc:#d2ff6b;--pop:#ff2d95;--font:Roboto,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:light){:root{--bg:#fff8f9;--sc-low:#fceef3;--sc:#f6e8ee;--on-s:#22191e;--on-sv:#514349;--outline:#84737a;--outline-v:#d6c2c9;--p:#9c2c64;--on-p:#fff;--secc:#fbd8e6;--on-secc:#3d0022;--t:#476800;--tc:#c9f56a;--on-tc:#131f00;--pop:#d6006e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--on-s);font:400 1rem/1.6 var(--font)}
+a{color:var(--p)}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:var(--sc-low);border-bottom:1px solid var(--outline-v)}
+.bar-in{max-width:1100px;margin:0 auto;height:64px;padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:.04em;color:var(--on-s);text-decoration:none;margin-right:auto}
+.brand svg{width:36px;height:36px}
+.back{color:var(--on-sv);text-decoration:none;font-weight:500;font-size:.9rem;padding:8px 16px;border-radius:28px;border:1px solid var(--outline)}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:0 0 12px;font-weight:900;letter-spacing:.02em}
+h1 span{color:var(--pop)}
+.lead{color:var(--on-sv);max-width:62ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+.card{background:var(--sc);border:1px solid var(--outline-v);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:1.2rem;font-weight:500}
+.card p{margin:0;color:var(--on-sv)}
+.st{align-self:flex-start;font:700 .75rem var(--mono);padding:4px 10px;border-radius:8px;background:var(--tc);color:var(--on-tc)}
+.st.wip{background:var(--secc);color:var(--on-secc)}
+.st.plan{background:transparent;color:var(--on-sv);border:1px dashed var(--outline)}
+.show{font-size:.9rem}
+.show b{color:var(--on-s);font-weight:500}
+.act{margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:28px;font:500 .9rem var(--font);text-decoration:none;background:var(--p);color:var(--on-p)}
+.btn.off{background:transparent;color:var(--on-sv);border:1px dashed var(--outline)}
+.note{margin-top:32px;border-left:3px solid var(--t);padding-left:14px;color:var(--on-sv);max-width:70ch}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fox" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="3,31 3,15 6,9 10,6 22,6 26,9 29,15 29,31" fill="#0b060a" stroke="#ff2d95"/><polygon points="7,10 7,2 13,7" fill="#ff2d95"/><polygon points="25,10 25,2 19,7" fill="#ff2d95"/><polygon points="8,16 11,12 21,12 24,16 22,24 16,28 10,24" fill="#ffe3ee"/><rect x="10" y="16" width="4" height="2" fill="#b6f23c"/><rect x="18" y="16" width="4" height="2" fill="#b6f23c"/><rect x="15" y="23" width="2" height="2" fill="#0b060a"/></symbol></svg>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="index.html"><svg role="img" aria-label="FOXSEC"><use href="#fox"/></svg>FOXSEC</a>
+  <a class="back" href="index.html">Volver al inicio</a>
+</div></header>
+<main>
+  <h1>Mis <span>proyectos</span></h1>
+  <p class="lead">Lo que he construido y resuelto mientras aprendo ciberseguridad. Cada proyecto indica qué demuestra y en qué estado está.</p>
+  <ul class="grid">
+    <li class="card"><span class="st">HECHO</span><h2>Hardening de Kali Linux</h2>
+      <p>Auditoría con Lynis: de 60 a 70 puntos y 0 advertencias. Firewall UFW activo, fail2ban con jail para SSH, AppArmor con 125 perfiles y segundo servidor DNS.</p>
+      <p class="show"><b>Demuestra:</b> administración Linux, endurecimiento y medición con una auditoría.</p>
+      <div class="act"><span class="btn off">Guía: próximamente</span></div></li>
+    <li class="card"><span class="st">HECHO</span><h2>Bitácora de problemas reales</h2>
+      <p>Errores de instalación diagnosticados y resueltos: Zeek roto por libc6 (resuelto con Docker), Prowler fijado a Python 3.13 con pipx, jwt_tool con Python 3.14, un paquete abandonado (Hindsight) y un conflicto de paquetes con Sigma.</p>
+      <p class="show"><b>Demuestra:</b> lectura de errores, gestión de dependencias y criterio para elegir alternativas.</p>
+      <div class="act"><span class="btn off">Detalle: próximamente</span></div></li>
+    <li class="card"><span class="st wip">EN CURSO</span><h2>Laboratorio OWASP Juice Shop</h2>
+      <p>Laboratorio levantado con Docker y primer reto resuelto (Score Board). Cada reto se documentará en español con la vulnerabilidad, el método y su corrección.</p>
+      <p class="show"><b>Demuestra:</b> seguridad web básica en un entorno autorizado.</p>
+      <div class="act"><span class="btn off">Writeups: próximamente</span></div></li>
+    <li class="card"><span class="st wip">EN CONSTRUCCIÓN</span><h2>Homelab con equipos físicos</h2>
+      <p>Gateway y punto de acceso Ubiquiti UniFi, switch administrable TP-Link de 24 puertos PoE, equipos Lenovo y HP, gabinete de pared de 12U y UPS. Siguiente paso planeado: un servidor Dell PowerEdge T330.</p>
+      <p class="show"><b>Demuestra:</b> diseño de red, segmentación y administración de infraestructura.</p>
+      <div class="act"><span class="btn off">Diagrama: próximamente</span></div></li>
+    <li class="card"><span class="st">PUBLICADO</span><h2>Sitio FOXSEC</h2>
+      <p>Hub gratuito en español con ruta de aprendizaje, curso de 10 módulos, catálogo de herramientas, glosario y hojas de referencia. Código abierto con fuentes atribuidas.</p>
+      <p class="show"><b>Demuestra:</b> diseño web estático, accesibilidad y curaduría de contenido.</p>
+      <div class="act"><a class="btn" href="https://github.com/BlackSpaces0/BlackSpaces0.github.io">Ver el código</a></div></li>
+    <li class="card"><span class="st wip">EN INTEGRACIÓN</span><h2>Herramientas en el navegador</h2>
+      <p>Verificador de contraseñas y quiz de phishing en español. Todo corre en el equipo del usuario y no envía ni guarda datos.</p>
+      <p class="show"><b>Demuestra:</b> JavaScript, privacidad por diseño y educación sobre phishing.</p>
+      <div class="act"><a class="btn" href="herramientas.html">Probar</a></div></li>
+    <li class="card"><span class="st plan">PLANEADO</span><h2>Playbooks de respuesta a incidentes</h2>
+      <p>Guías paso a paso para phishing, ransomware, cuenta comprometida y dispositivo perdido, con plantillas descargables.</p>
+      <p class="show"><b>Demuestra:</b> pensamiento defensivo y comunicación técnica.</p>
+      <div class="act"><span class="btn off">Próximamente</span></div></li>
+  </ul>
+  <p class="note">Cada proyecto incluirá los comandos usados, capturas sin datos sensibles y lo que aprendí. Todo se practica en equipos propios o con autorización.</p>
+</main>
+</body>
+</html>
