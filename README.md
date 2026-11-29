@@ -9,9 +9,9 @@ Hub gratuito de aprendizaje para estudiar ciberseguridad de forma progresiva, pr
 ## Contenido
 
 - Ruta de aprendizaje y plan de estudio de 11 semanas.
-- Curso interactivo de 10 módulos con seguimiento local de lecciones. El banco actual tiene 28 preguntas en el módulo 1, 30 en el módulo 2 y 15 en cada módulo del 3 al 10; el examen final selecciona 50 preguntas al azar (cinco por módulo).
+- Curso interactivo de 10 módulos con seguimiento local de lecciones. El banco contiene 178 conceptos de práctica; cada uno se presenta con dos formulaciones, más 2 preguntas iniciales por módulo. El examen final selecciona 50 preguntas al azar (cinco por módulo).
 - Ajustes opcionales que pueden ayudar con la atención y la lectura (incluidas necesidades asociadas a TDAH o dislexia): espaciado cómodo, tamaño de texto, lectura en voz alta, modo enfoque y quizzes de una pregunta por pantalla. Cada persona puede elegir lo que le resulte más cómodo.
-- Catálogo de 782 herramientas/plataformas y glosario de 1.117 términos, con filtros, paginación y búsqueda global.
+- 782 herramientas y 1.117 términos en los catálogos JSON; la interfaz suma entradas integradas y muestra 811 herramientas y 1.152 términos tras quitar repetidos.
 - El glosario está mayormente en inglés: conserva el idioma de sus fuentes NIST y CISA, y las entradas originales de FOXSEC se identifican como tales.
 - Páginas de práctica, sistemas operativos, guía de lenguajes vigentes y heredados, arquitectura de redes y canales educativos.
 - Más de 50 lecturas, películas, series, anime, videojuegos y simuladores educativos; certificaciones e insignias con enlaces a sus proveedores.

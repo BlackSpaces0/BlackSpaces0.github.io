@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas: verificador de contraseñas y quiz de phishing</title>
+<meta name="description" content="Dos herramientas gratuitas en español que funcionan en tu navegador, sin enviar ni guardar datos.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#150d13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Herramientas de seguridad · FOXSEC">
+<meta property="og:description" content="Verificador de contraseñas y quiz de phishing en español. Todo corre en tu navegador y no envía datos.">
+<meta property="og:url" content="https://blackspaces0.github.io/herramientas.html">
+<meta property="og:image" content="https://blackspaces0.github.io/assets/foxsec-social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#150d13;--surface:#231920;--line:#4f4048;--text:#f0dee6;--muted:#d4c1ca;--accent:#ffaed2;--warm:#b6f23c;--code:#0b060a;--bad:#ff8a80;--ok:#b6f23c}
+@media (prefers-color-scheme: light){:root{--bg:#fff8f9;--surface:#f6e8ee;--line:#d6c2c9;--text:#22191e;--muted:#514349;--accent:#9c2c64;--warm:#476800;--code:#fceef3;--bad:#b3261e;--ok:#476800}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-in{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.nav-in strong{font-family:Roboto,"Segoe UI",system-ui,sans-serif;font-size:1.05rem;margin-right:auto}
+.nav-in a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.nav-in a:hover{color:var(--text)}
+main{max-width:860px;margin:0 auto;padding:0 20px 60px}
+.hero{padding:56px 0 30px}
+.hero h1{font-family:Roboto,"Segoe UI",system-ui,sans-serif;font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.1;margin:0 0 16px;max-width:18ch}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.08rem;margin:0}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-family:Roboto,"Segoe UI",system-ui,sans-serif;font-size:1.8rem;margin:0 0 8px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.warn{border:1px solid var(--warm);border-radius:8px;padding:12px 16px;margin:0 0 18px;background:var(--surface)}
+label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=password],input[type=text]{flex:1;min-width:200px;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--code);color:var(--text);font:1.05rem ui-monospace,Consolas,monospace}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 16px}
+button:hover{border-color:var(--accent)}
+button.main{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.meter{height:12px;background:var(--code);border:1px solid var(--line);border-radius:99px;margin:16px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .25s}
+.level{font-weight:700;margin:0 0 4px}
+.stats{color:var(--muted);margin:0 0 10px}
+ul.tips{margin:0;padding-left:20px;color:var(--muted)}
+ul.tips li{margin-bottom:4px}
+.msg{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;font-size:1.02rem}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.fb{margin-top:14px;padding:12px 16px;border-radius:8px;border:1px solid var(--line)}
+.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.prog{color:var(--muted);margin:0 0 6px}
+footer{max-width:860px;margin:0 auto;padding:26px 20px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><nav class="nav-in" aria-label="Principal">
+  <strong>Ciberseguridad en español</strong>
+  <a href="index.html">Inicio</a><a href="#contrasenas">Contraseñas</a><a href="#phishing">Quiz de phishing</a>
+</nav></header>
+
+<main>
+<div class="hero">
+  <h1>Dos herramientas para practicar seguridad.</h1>
+  <p>Funcionan en tu navegador. No envían ni guardan nada: todo se calcula en tu equipo.</p>
+</div>
+
+<section id="contrasenas">
+  <h2>Verificador de contraseñas</h2>
+  <p class="lead">Escribe una contraseña de práctica y mira qué tan difícil sería adivinarla, y por qué.</p>
+  <p class="warn"><b>No escribas aquí una contraseña que uses de verdad.</b> Esta página no envía nada, pero es un buen hábito no probar tus claves reales en ningún sitio. Inventa una parecida.</p>
+  <div class="box">
+    <label for="pw">Contraseña de práctica</label>
+    <div class="row">
+      <input type="password" id="pw" autocomplete="off" spellcheck="false">
+      <button type="button" id="ver" aria-pressed="false">Mostrar</button>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="barra"></i></div>
+    <p class="level" id="nivel" aria-live="polite">Escribe algo para empezar.</p>
+    <p class="stats" id="datos"></p>
+    <ul class="tips" id="consejos"></ul>
+  </div>
+  <p class="lead" style="margin-top:16px">Es una estimación sencilla. Lo que más ayuda es la longitud: una frase larga de varias palabras sin relación entre sí suele ser mejor que una clave corta con símbolos. Úsala junto con un gestor de contraseñas y la autenticación en dos pasos.</p>
+</section>
+
+<section id="phishing">
+  <h2>Quiz de phishing</h2>
+  <p class="lead">Lee cada mensaje y decide si es un engaño o es legítimo. Al responder, verás qué señales debías mirar.</p>
+  <div class="box" id="quiz"></div>
+</section>
+</main>
+
+<footer>Contenido educativo con ejemplos inventados. Los nombres y dominios son ficticios.</footer>
+
+<script>
+(function(){
+  /* ---------- Verificador de contraseñas ---------- */
+  var comunes=['123456','12345678','123456789','password','contraseña','contrasena','qwerty','abc123','111111','iloveyou','admin','welcome','letmein','dragon','monkey','123123','1q2w3e4r','qwerty123','password1','000000','654321','dominicana','santodomingo','te amo','teamo'];
+  var pw=document.getElementById('pw'),barra=document.getElementById('barra'),nivel=document.getElementById('nivel'),datos=document.getElementById('datos'),cons=document.getElementById('consejos'),ver=document.getElementById('ver');
+  ver.addEventListener('click',function(){
+    var mostrar=pw.type==='password';
+    pw.type=mostrar?'text':'password';
+    ver.textContent=mostrar?'Ocultar':'Mostrar';
+    ver.setAttribute('aria-pressed',mostrar);
+  });
+  function analizar(p){
+    var pool=0;
+    if(/[a-z]/.test(p))pool+=26;
+    if(/[A-Z]/.test(p))pool+=26;
+    if(/\d/.test(p))pool+=10;
+    if(/[^A-Za-z0-9]/.test(p))pool+=32;
+    var bits=p.length*Math.log2(pool||1),tips=[],low=p.toLowerCase();
+    var base=low.replace(/[0-9!@#$%^&*._-]+$/,'');
+    if(comunes.indexOf(low)>-1||comunes.indexOf(base)>-1){bits=Math.min(bits,10);tips.push('Está entre las contraseñas más usadas, o es una de ellas con números al final. Es de las primeras que se prueban.');}
+    if(/(.)\1{2,}/.test(p)){bits-=8;tips.push('Repite el mismo carácter varias veces seguidas.');}
+    if(/(012|123|234|345|456|567|678|789|abc|bcd|cde|qwe|asd|zxc)/i.test(p)){bits-=10;tips.push('Contiene una secuencia fácil de adivinar, como 123, abc o qwerty.');}
+    if(p.length<12)tips.push('Usa 12 caracteres o más. Cada carácter extra multiplica el trabajo de quien intenta adivinarla.');
+    if(!(/[a-z]/.test(p)&&/[A-Z]/.test(p)))tips.push('Mezclar mayúsculas y minúsculas ayuda un poco.');
+    if(!/\d/.test(p)&&!/[^A-Za-z0-9]/.test(p))tips.push('Agregar números o símbolos ayuda, pero la longitud ayuda más.');
+    if(!tips.length)tips.push('No veo señales de alerta. Úsala solo en un sitio y guárdala en un gestor de contraseñas.');
+    return {bits:Math.max(bits,0),tips:tips};
+  }
+  function nivelDe(b){
+    if(b<28)return ['Muy débil',8];
+    if(b<40)return ['Débil',25];
+    if(b<60)return ['Aceptable',50];
+    if(b<80)return ['Fuerte',75];
+    return ['Muy fuerte',100];
+  }
+  function pintar(){
+    var p=pw.value;
+    cons.innerHTML='';
+    if(!p){barra.style.width='0';nivel.textContent='Escribe algo para empezar.';datos.textContent='';return;}
+    var r=analizar(p),n=nivelDe(r.bits);
+    barra.style.width=n[1]+'%';
+    barra.style.background=n[1]<=25?'var(--bad)':(n[1]<=50?'var(--warm)':'var(--ok)');
+    nivel.textContent='Nivel: '+n[0];
+    datos.textContent=p.length+' caracteres. Dificultad estimada: unos '+Math.round(r.bits)+' bits.';
+    r.tips.forEach(function(t){var li=document.createElement('li');li.textContent=t;cons.appendChild(li);});
+  }
+  pw.addEventListener('input',pintar);
+
+  /* ---------- Quiz de phishing ---------- */
+  var preguntas=[
+    {t:'SMS: “Banco Seguro: su cuenta será bloqueada hoy. Verifique sus datos en banco-seguro-verifica.com”',f:true,
+     w:'Es phishing. Mete prisa (“hoy”), pide tus datos por un enlace y el dominio no es el del banco. Los bancos no te piden datos por mensaje. Entra siempre escribiendo tú la dirección oficial.'},
+    {t:'Correo: “Recibiste este mensaje porque pediste cambiar tu contraseña hace un minuto. Si no fuiste tú, ignóralo.” Tú acabas de pulsar “Olvidé mi contraseña”.',f:false,
+     w:'Es legítimo. Lo pediste tú, justo ahora, y el mensaje no te pide tu clave. Si no hubieras sido tú, lo correcto sería ignorarlo y cambiar tu contraseña entrando por la página oficial.'},
+    {t:'Mensaje: “Tu paquete no pudo entregarse. Paga RD$ 45 de aduana aquí: envio-rd-aduana.top”',f:true,
+     w:'Es phishing. Un cobro pequeño baja tu guardia, la terminación .top es sospechosa y no esperabas ningún paquete. Pagar entrega tu tarjeta al estafador.'},
+    {t:'Correo: “Somos del departamento de sistemas. Responde con tu usuario y contraseña para evitar que cierren tu correo.”',f:true,
+     w:'Es phishing. Nadie legítimo, ni siquiera el área de TI, te pide tu contraseña. Además amenaza con cerrar tu cuenta para que actúes sin pensar.'},
+    {t:'SMS: “Tu código de verificación es 482913. No lo compartas con nadie.” Llegó justo cuando intentaste iniciar sesión.',f:false,
+     w:'Es legítimo. Es un código que tú pediste. Nunca se lo des a nadie. Si te llega sin haberlo pedido, alguien está intentando entrar a tu cuenta: cambia tu contraseña.'},
+    {t:'Correo: “¡Felicidades! Ganaste un celular. Reclámalo en 24 horas pagando el envío con tu tarjeta.”',f:true,
+     w:'Es phishing. No participaste en ningún sorteo, hay un plazo corto y te piden pagar para recibir un premio. Los premios reales no cuestan dinero.'}
+  ];
+  var quiz=document.getElementById('quiz'),i=0,puntos=0;
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function mostrar(){
+    if(i>=preguntas.length){
+      quiz.innerHTML='<p class="level">Terminaste: '+puntos+' de '+preguntas.length+' correctas.</p><p class="stats">'+(puntos>=5?'Muy bien. Ya identificas las señales principales.':'Repasa las explicaciones y vuelve a intentarlo.')+' Regla útil: si hay prisa, miedo o un premio, detente y verifica por otro canal.</p><button type="button" class="main" id="otra">Intentar de nuevo</button>';
+      document.getElementById('otra').addEventListener('click',function(){i=0;puntos=0;mostrar();});
+      return;
+    }
+    var q=preguntas[i];
+    quiz.innerHTML='<p class="prog">Mensaje '+(i+1)+' de '+preguntas.length+'</p><div class="msg">'+esc(q.t)+'</div><div class="opts"><button type="button" data-r="1">Es phishing</button><button type="button" data-r="0">Es legítimo</button></div><div id="fb" aria-live="polite"></div>';
+    quiz.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){responder(b.getAttribute('data-r')==='1');});});
+  }
+  function responder(dijoPhishing){
+    var q=preguntas[i],ok=(dijoPhishing===q.f);
+    if(ok)puntos++;
+    quiz.querySelectorAll('[data-r]').forEach(function(b){b.disabled=true;});
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'Correcto.':'No era esa.')+'</b>'+esc(q.w)+'</div><p><button type="button" class="main" id="sig">'+(i===preguntas.length-1?'Ver resultado':'Siguiente mensaje')+'</button></p>';
+    var s=document.getElementById('sig');s.focus();
+    s.addEventListener('click',function(){i++;mostrar();});
+  }
+  mostrar();
+})();
+</script>
+</body>
+</html>

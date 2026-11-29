@@ -179,11 +179,12 @@ main{max-width:1200px}
 .hub-section-title h2{margin:0}
 .hub-section-title p{margin:0;color:var(--var);font-size:.92rem}
 .featured-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}
-.visual-card{position:relative;display:flex;align-items:end;min-height:180px;overflow:hidden;padding:22px;border-radius:26px;color:#fff;text-decoration:none;background:var(--s2)}
-.visual-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
-.visual-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a10e8,transparent 76%)}
-.visual-card span{position:relative;z-index:1;font-size:1.1rem;font-weight:800}
-.visual-card:hover img{transform:scale(1.04)}
+.visual-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:180px;overflow:hidden;padding:22px;border:1px solid var(--outline-v);border-radius:26px;color:var(--on);text-decoration:none}
+.visual-card-tools{background:linear-gradient(135deg,var(--s2),var(--secc),var(--tc))}
+.visual-card-study{background:linear-gradient(135deg,var(--s1),var(--s2),var(--pc))}
+.visual-card img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.visual-card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(9,10,16,.92),rgba(9,10,16,.48) 35%,transparent 78%),linear-gradient(135deg,rgba(255,45,149,.14),transparent 58%),radial-gradient(circle at 82% 18%,rgba(182,242,60,.16),transparent 34%);pointer-events:none}
+.visual-card-label{position:relative;z-index:2;font-size:1.1rem;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.9)}
 .tiles{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
 .tile{position:relative;min-height:128px;padding:18px;gap:10px;background:var(--s1);border:1px solid var(--s3);transition:transform .18s,background .18s,border-color .18s}
 .tile:hover{transform:translateY(-3px);border-color:var(--out)}
@@ -211,7 +212,7 @@ body[data-view="inicio"] #top-link{display:none}
 @keyframes result-flash{0%,100%{outline-color:transparent}25%,70%{outline:3px solid var(--p);outline-offset:3px}}
 @media(max-width:900px){.bar{flex-wrap:wrap;border-radius:26px;padding:8px 12px}.bar b{margin-right:auto}.global-search{flex:1 1 210px}.bar nav{order:3;width:100%;max-width:100%}.hero-hub .big{grid-column:span 7}.hero-hub .side{grid-column:span 5}.hero-copy{width:64%;padding-left:28px}.hero-art{width:45%}}
 @media(max-width:650px){.bar{width:calc(100% - 16px);gap:8px}.bar b{font-size:.9rem}.global-search{min-width:0;flex:0 1 175px}.global-search input{font-size:.84rem;padding-left:34px}.bar nav{gap:0}.bar nav a{padding:8px 10px;font-size:.82rem}.nav-icon{width:16px;height:16px}.hero-hub{gap:10px}.hero-hub .big,.hero-hub .side{grid-column:span 12}.hero-hub .big{min-height:390px;border-radius:28px 70px 28px 28px}.hero-copy{width:72%;padding:28px 0 28px 24px}.hero-copy h1{font-size:clamp(2.45rem,12vw,4rem)}.hero-art{width:50%;border-radius:0 70px 28px 0}.hero-hub .side{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.hero-hub .safe{grid-column:span 2}.featured-visuals{grid-template-columns:1fr 1fr}.visual-card{min-height:150px;padding:16px}.visual-card span{font-size:.95rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:116px;padding:14px}.hub-section-title{display:block}.hub-section-title p{margin-top:5px}.detail-toolbar{align-items:flex-start}.detail-toolbar .detail-context{display:none}.home-about{display:block;padding:20px}.home-about p{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){.nav-indicator,.item,.visual-card img{transition:none}section.detail-section.active{animation:none}.tile{transition:none}}
+@media(prefers-reduced-motion:reduce){.nav-indicator,.item{transition:none}section.detail-section.active{animation:none}.tile{transition:none}}
 .catalog-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--var)}
 .catalog-count{font-weight:800;color:var(--p)}
 .catalog-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,240px);gap:10px;margin-bottom:12px}
@@ -350,6 +351,8 @@ main{max-width:1100px}
 <a href="#herramientas" data-route="herramientas"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22.7 19 13.6 9.9a6 6 0 0 0-7.7-7.7l3.5 3.5-2.8 2.8-3.5-3.5a6 6 0 0 0 7.7 7.7L20 21.8a1.9 1.9 0 0 0 2.7-2.8z"/></svg></span>Herramientas</a>
 <a href="#recursos" data-route="recursos"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3.1a15.7 15.7 0 0 0-1.4-5.3A8 8 0 0 1 18.9 11zM12 4c1.1 1.6 1.8 4 2 7h-4c.2-3 1-5.4 2-7zM4 13h3.1a15.7 15.7 0 0 0 1.4 5.3A8 8 0 0 1 4 13zm3.1-2H4a8 8 0 0 1 4.5-5.3A15.7 15.7 0 0 0 7.1 11zm2.9 2h4c-.2 3-1 5.4-2 7-1.1-1.6-1.8-4-2-7zm4.4 5.3a15.7 15.7 0 0 0 1.4-5.3h3.1a8 8 0 0 1-4.5 5.3z"/></svg></span>Recursos</a>
 <a href="#glosario" data-route="glosario"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H21v17H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v15A2.5 2.5 0 0 1 6.5 17H21M8 6h9M8 9h9"/></svg></span>Glosario</a>
+<a href="proyectos.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="assets/icons/icons.svg#projects"></use></svg></span>Proyectos</a>
+<a href="herramientas.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="assets/icons/icons.svg#shield"></use></svg></span>Herramientas de seguridad</a>
 <a href="#legal" data-route="legal"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 7v2h18V7zm-7 8v7H3v2h18v-2h-2v-7h-2v7h-3v-7h-2v7H9v-7H7zm5-5.8L16 7H8z"/></svg></span>Marco legal</a>
 </nav>
 <div class="global-search">
@@ -362,12 +365,12 @@ main{max-width:1100px}
 <div class="home-dashboard" id="inicio">
 <div class="hero hero-hub">
  <div class="card big"><div class="hero-copy"><span class="hero-kicker">&gt; ciberseguridad_en_español</span><h1><span class="glitch" data-text="FOXSEC">FOXSEC</span></h1><p>Aprende. Practica. Protege. Explora ciberseguridad desde cero, practica en laboratorios seguros y construye tu portafolio técnico.</p><a class="btn" href="#ruta">Explorar la ruta</a><a class="btn t" href="#herramientas">Ver herramientas</a></div><div class="monitor hero-art" role="img" aria-label="Mascota original de FOXSEC: un zorro pixelado"><img src="assets/foxsec-mascot.svg" alt=""></div></div>
- <div class="side"><div class="card stat"><strong id="n1">0</strong><span>herramientas explicadas</span></div><div class="card stat"><strong id="n2">0</strong><span>términos en el glosario</span></div><div class="safe" role="note"><b>Práctica ética.</b> Usa todo solo en equipos propios, laboratorios o con permiso por escrito.</div></div>
+ <div class="side"><div class="card stat"><strong id="n1">—</strong><span>herramientas explicadas</span></div><div class="card stat"><strong id="n2">—</strong><span>términos en el glosario</span></div><div class="safe" role="note"><b>Práctica ética.</b> Usa todo solo en equipos propios, laboratorios o con permiso por escrito.</div></div>
 </div>
 <div class="hub-section-title"><h2>Explora FOXSEC</h2><p>Entra en una sección para abrir su vista completa.</p></div>
 <div class="featured-visuals" aria-label="Áreas destacadas">
-<a class="visual-card" href="#herramientas"><img src="assets/foxsec-workshop.jpg" alt="" loading="lazy"><span>Herramientas y laboratorios</span></a>
-<a class="visual-card" href="#estudio"><img src="assets/foxsec-study-space.jpg" alt="" loading="lazy"><span>Estudia a tu ritmo</span></a>
+<a class="visual-card visual-card-tools" href="#herramientas"><img src="assets/scene-lab.svg" alt="Laboratorio de ciberseguridad con servidores, terminal y la mascota de FOXSEC" width="960" height="320" loading="lazy"><span class="visual-card-label">Herramientas y laboratorios</span></a>
+<a class="visual-card visual-card-study" href="#estudio"><img src="assets/scene-study.svg" alt="Espacio de estudio con laptop con código, libros y la mascota de FOXSEC" width="960" height="320" loading="lazy"><span class="visual-card-label">Estudia a tu ritmo</span></a>
 </div>
 <div class="tiles" id="tiles"></div>
 <div class="home-about"><div><h2>Una biblioteca para aprender con responsabilidad</h2><p>FOXSEC reúne rutas, herramientas, recursos, certificaciones y referencias para que avances paso a paso. Practica siempre en entornos autorizados.</p></div><a class="btn" href="#about">Conoce el proyecto</a></div>
@@ -398,17 +401,17 @@ main{max-width:1100px}
 <h3 style="margin:28px 0 10px">Plan semana por semana</h3><div class="card wrap"><table><thead><tr><th>Semana</th><th>Tema</th><th>Práctica</th></tr></thead><tbody id="plan"></tbody></table></div>
 <h3 style="margin:28px 0 10px">Repaso espaciado</h3><div class="chips" id="rep"></div></section>
 
-<section id="curso" class="detail-section"><h2>Curso: fundamentos a práctica avanzada</h2><p class="lead">Programa organizado en los 10 módulos que compartiste. Marca lecciones completadas, responde al menos 30 preguntas por módulo y completa el examen final de 50 preguntas. Avanza una pregunta a la vez, vuelve atrás si necesitas cambiar una respuesta y usa los ajustes de lectura cuando quieras.</p>
+<section id="curso" class="detail-section"><h2>Curso: fundamentos a práctica avanzada</h2><p class="lead">Programa organizado en los 10 módulos que compartiste. Marca lecciones completadas, responde los quizzes de práctica y completa el examen final de 50 preguntas. Avanza una pregunta a la vez, vuelve atrás si necesitas cambiar una respuesta y usa los ajustes de lectura cuando quieras.</p>
 <p class="study-note"><b>Alcance del contenido:</b> los nombres de lecciones de los módulos 2–10 se conservan según tu lista. El módulo 1 no incluía los seis títulos; aquí se muestran seis propuestas de fundamentos, no títulos oficiales. Los quizzes son de práctica, no exámenes de certificación.</p>
 <div class="study-controls"><label for="course-filter">Mostrar:</label><select id="course-filter"><option value="all">Todos los módulos</option><option value="required">Módulos principales</option><option value="optional">Módulos complementarios</option></select><span id="course-progress-text" class="module-progress" aria-live="polite"></span></div>
 <div class="study-progress" role="progressbar" aria-label="Progreso general del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="course-progress-bar"></span></div>
 <div id="course-modules" class="module-list"></div><div id="course-final" class="quiz-box"></div></section>
 
 <section id="herramientas"><h2>Herramientas</h2><p class="lead">Catálogo amplio para explorar y filtrar. Las entradas incluyen fuente y contexto; la presencia de una herramienta no implica que debas ejecutarla fuera de un laboratorio autorizado.</p>
-<div id="tool-catalog" aria-live="polite"><p class="empty-state">Cargando catálogo de herramientas…</p></div><noscript><p>Activa JavaScript para consultar el catálogo completo.</p></noscript></section>
+<div id="tool-catalog" aria-live="polite"><p class="empty-state">El catálogo se carga al abrir esta sección.</p></div><noscript><p>Activa JavaScript para consultar el catálogo completo.</p></noscript></section>
 
 <section id="glosario"><h2>Glosario</h2><p class="lead">Más de mil términos deduplicados. La etiqueta de cada entrada indica si la fuente y la definición original están en español o inglés.</p>
-<div id="glossary-catalog" aria-live="polite"><p class="empty-state">Cargando glosario…</p></div><noscript><p>Activa JavaScript para consultar el glosario completo.</p></noscript></section>
+<div id="glossary-catalog" aria-live="polite"><p class="empty-state">El glosario se carga al abrir esta sección.</p></div><noscript><p>Activa JavaScript para consultar el glosario completo.</p></noscript></section>
 
 <section id="referencias"><h2>Hojas de referencia</h2><p class="lead">Comandos frecuentes y datos para tener a mano.</p>
 <p class="safe" style="margin:0 0 16px"><b>Antes de escanear:</b> usa Nmap solo en tu red, laboratorios o con autorización escrita. Escanear equipos ajenos puede ser delito.</p>
@@ -624,18 +627,18 @@ detailSections.forEach(function(s){s.classList.add("detail-section");var back=do
 var routeNav={inicio:"inicio",ruta:"ruta",estudio:"ruta",curso:"ruta",herramientas:"herramientas",glosario:"glosario",referencias:"herramientas",recursos:"recursos",sistemas:"recursos",lenguajes:"recursos",youtube:"recursos",arquitectura:"recursos",comunidad:"recursos",libros:"recursos",cine:"recursos",videojuegos:"recursos",certs:"recursos",insignias:"recursos",legal:"legal",about:"inicio"};
 var navLinks=[].slice.call(document.querySelectorAll(".bar nav a[data-route]")),indicator=$("nav-indicator"),detailContext=$("detail-context"),detailToolbar=$("detail-toolbar");
 function updateIndicator(id){var target=routeNav[id]||"inicio",link=document.querySelector('.bar nav a[data-route="'+target+'"]'),nav=document.querySelector(".bar nav");navLinks.forEach(function(a){var active=a.dataset.route===target;a.classList.toggle("on",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(link&&indicator){indicator.style.width=link.offsetWidth+"px";indicator.style.transform="translateX("+link.offsetLeft+"px)";if(target==="inicio")nav.scrollLeft=0;else nav.scrollTo({left:Math.max(0,link.offsetLeft-30),behavior:"smooth"})}}
-function showView(id,scroll){var home=id==="inicio"||!document.getElementById(id)||!document.getElementById(id).classList.contains("detail-section");id=home?"inicio":id;document.body.dataset.view=id;document.querySelector(".home-dashboard").hidden=!home;detailSections.forEach(function(s){var active=!home&&s.id===id;s.classList.toggle("active",active);s.hidden=!active});detailToolbar.classList.toggle("visible",!home);var title=!home&&document.querySelector("#"+id+" > h2");detailContext.textContent=title?title.textContent:"";updateIndicator(id);if(scroll)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function showView(id,scroll){var home=id==="inicio"||!document.getElementById(id)||!document.getElementById(id).classList.contains("detail-section");id=home?"inicio":id;document.body.dataset.view=id;document.querySelector(".home-dashboard").hidden=!home;detailSections.forEach(function(s){var active=!home&&s.id===id;s.classList.toggle("active",active);s.hidden=!active});detailToolbar.classList.toggle("visible",!home);var title=!home&&document.querySelector("#"+id+" > h2");detailContext.textContent=title?title.textContent:"";updateIndicator(id);if(id==="herramientas")loadToolCatalog();if(id==="glosario")loadGlossaryCatalog();if(scroll)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function readRoute(){var route=decodeURIComponent(location.hash.slice(1))||"inicio";showView(route,route!==(document.body.dataset.view||"home"))}
 window.addEventListener("hashchange",readRoute);window.addEventListener("resize",function(){updateIndicator(document.body.dataset.view||"inicio")});
-showView(decodeURIComponent(location.hash.slice(1))||"inicio",false);requestAnimationFrame(function(){updateIndicator(document.body.dataset.view||"inicio")});
 var globalSearch=$("global-search"),searchResults=$("search-results");
 var searchIndex=[];
 function refreshStaticSearchIndex(){
  searchIndex=[].slice.call(document.querySelectorAll(".detail-section .item,.detail-section details,.detail-section .cmd,.detail-section .legal-steps li,.detail-section .catalog-card"));
  searchIndex.forEach(function(el,i){if(!el.id)el.id="search-hit-"+i})
 }
-var dynamicSearchItems=[],toolRecords=[],glossaryRecords=[];
+var dynamicSearchItems=[],toolRecords=[],glossaryRecords=[],toolCatalogPromise=null,glossaryCatalogPromise=null,catalogSearchPromise=null,catalogSearchChecked=false,catalogSearchError=false;
 function textNode(tag,text,className){var node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node}
+function setCatalogStatus(id,message,role){var host=$(id),status=textNode("p",message,"empty-state");status.setAttribute("role",role||"status");status.setAttribute("aria-live","polite");host.replaceChildren(status)}
 function safeExternalLink(href,label){try{var u=new URL(href);if(u.protocol!=="https:"&&u.protocol!=="http:")return null;var a=textNode("a",label);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return a}catch(e){return null}}
 function catalogCard(title,description,labels,linkText,href,sourceLabel,sourceUrl,extra){
  var card=document.createElement("article");card.className="catalog-card";
@@ -652,6 +655,7 @@ function catalogCard(title,description,labels,linkText,href,sourceLabel,sourceUr
  return card
 }
 function addDynamicRecords(records,type,section){
+ dynamicSearchItems=dynamicSearchItems.filter(function(item){return item.type!==type});
  records.forEach(function(record,index){dynamicSearchItems.push({title:type==="tool"?record.name:record.term,content:type==="tool"?[record.category,record.description_es,record.description_source,record.source].join(" "):[record.definition,record.category,record.source].join(" "),type:type,section:section,index:index})})
 }
 function dedupeByName(records,key){
@@ -721,22 +725,31 @@ function renderGlossaryCatalog(){
  previous.addEventListener("click",function(){page=Math.max(0,page-1);render()});next.addEventListener("click",function(){page++;render()});
  render()
 }
-function loadCatalogs(){
- Promise.all([fetch("data/tools.json"),fetch("data/glossary.json")]).then(function(responses){
-  responses.forEach(function(response){if(!response.ok)throw new Error("No se pudo cargar un catálogo: HTTP "+response.status)});
-  return Promise.all(responses.map(function(response){return response.json()}))
- }).then(function(data){
-  var sourcedTools=data[0].map(function(t){return {name:t.name,url:t.url,category:t.category,description_es:t.description_es,description_source:t.description_source,description_language:t.description_language,source:t.source,source_license:t.source_license}});
+function loadToolCatalog(){
+ if(toolCatalogPromise)return toolCatalogPromise;
+ setCatalogStatus("tool-catalog","Cargando catálogo de herramientas…");
+ toolCatalogPromise=fetch("data/tools.json").then(function(response){if(!response.ok)throw new Error("data/tools.json HTTP "+response.status);return response.json()}).then(function(data){
+  var sourcedTools=data.map(function(t){return {name:t.name,url:t.url,category:t.category,description_es:t.description_es,description_source:t.description_source,description_language:t.description_language,source:t.source,source_license:t.source_license}});
   toolRecords=dedupeByName(T.map(function(t){return {name:t[0],url:"",category:t[1],description_es:t[2],description_source:t[3],source:"FOXSEC",source_license:"Contenido propio"}}).concat(sourcedTools),"name");
-  var sourcedGlossary=data[1].map(function(g){return {term:g.term,definition:g.definition,language:g.language,category:g.category,source:g.source,source_url:g.source_url}});
-  glossaryRecords=dedupeByName(G.map(function(g){return {term:g[0],definition:g[1],language:"es",category:"Fundamentos",source:"FOXSEC"}}).concat(sourcedGlossary),"term");
-  $("n1").textContent=toolRecords.length;$("n2").textContent=glossaryRecords.length;
-  addDynamicRecords(toolRecords,"tool","herramientas");addDynamicRecords(glossaryRecords,"glossary","glosario");
-  renderToolCatalog();renderGlossaryCatalog()
+  $("n1").textContent=toolRecords.length;addDynamicRecords(toolRecords,"tool","herramientas");renderToolCatalog();return toolRecords
  }).catch(function(error){
-  console.error("Error al cargar los catálogos FOXSEC:",error);
-  ["tool-catalog","glossary-catalog"].forEach(function(id){var host=$(id);host.replaceChildren(textNode("p","No se pudo cargar este catálogo. Comprueba tu conexión y recarga la página.","empty-state"))})
- })
+  console.error("Error al cargar el catálogo de herramientas FOXSEC:",error);
+  setCatalogStatus("tool-catalog","No se pudo cargar el catálogo de herramientas. Comprueba tu conexión y recarga la página para volver a intentarlo.","alert");return null
+ });
+ return toolCatalogPromise
+}
+function loadGlossaryCatalog(){
+ if(glossaryCatalogPromise)return glossaryCatalogPromise;
+ setCatalogStatus("glossary-catalog","Cargando glosario…");
+ glossaryCatalogPromise=fetch("data/glossary.json").then(function(response){if(!response.ok)throw new Error("data/glossary.json HTTP "+response.status);return response.json()}).then(function(data){
+  var sourcedGlossary=data.map(function(g){return {term:g.term,definition:g.definition,language:g.language,category:g.category,source:g.source,source_url:g.source_url}});
+  glossaryRecords=dedupeByName(G.map(function(g){return {term:g[0],definition:g[1],language:"es",category:"Fundamentos",source:"FOXSEC"}}).concat(sourcedGlossary),"term");
+  $("n2").textContent=glossaryRecords.length;addDynamicRecords(glossaryRecords,"glossary","glosario");renderGlossaryCatalog();return glossaryRecords
+ }).catch(function(error){
+  console.error("Error al cargar el glosario FOXSEC:",error);
+  setCatalogStatus("glossary-catalog","No se pudo cargar el glosario. Comprueba tu conexión y recarga la página para volver a intentarlo.","alert");return null
+ });
+ return glossaryCatalogPromise
 }
 function initStudyAccessibility(){
  var root=document.documentElement,body=document.body,reading=$("reading-mode-toggle"),smaller=$("font-smaller"),larger=$("font-larger"),fontLabel=$("font-size-label"),focus=$("focus-mode-toggle"),exit=$("focus-exit"),read=$("read-summary"),stop=$("stop-summary"),status=$("study-tool-status"),fontSize=16;
@@ -833,7 +846,7 @@ function initCourse(){
  filter.addEventListener("change",function(){if(window.courseModules)render(window.courseModules)});
  Promise.all(["data/course.json","data/quiz-bank.json"].map(function(url){return fetch(url).then(function(response){if(!response.ok)throw new Error(url+" HTTP "+response.status);return response.json()})})).then(function(payload){
   var data=payload[0],bank=payload[1];if(!data.modules||!data.modules.length)throw new Error("El programa no contiene módulos");
-  data.modules.forEach(function(module){var rows=bank[String(module.number)];if(!Array.isArray(rows))throw new Error("Falta el banco de preguntas del módulo "+module.number);rows.forEach(function(row,rowIndex){if(!Array.isArray(row)||row.length!==8||row.some(function(value){return typeof value!=="string"}))throw new Error("Pregunta inválida en módulo "+module.number+", fila "+(rowIndex+1));[0,4].forEach(function(offset,variant){var correct=row[offset+1],answer=(module.number+rowIndex+variant)%3,options=[];options[answer]=correct;options[(answer+1)%3]=row[offset+2];options[(answer+2)%3]=row[offset+3];module.quiz.push({question:row[offset],options:options,answer:answer})})});if(module.quiz.length<30)throw new Error("El módulo "+module.number+" tiene menos de 30 preguntas")});
+  data.modules.forEach(function(module){var rows=bank[String(module.number)];if(!Array.isArray(rows))throw new Error("Falta el banco de preguntas del módulo "+module.number);rows.forEach(function(row,rowIndex){if(!Array.isArray(row)||row.length!==8||row.some(function(value){return typeof value!=="string"}))throw new Error("Pregunta inválida en módulo "+module.number+", fila "+(rowIndex+1));[0,4].forEach(function(offset){var options=[{text:row[offset+1],correct:true},{text:row[offset+2],correct:false},{text:row[offset+3],correct:false}];for(var i=options.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),temp=options[i];options[i]=options[j];options[j]=temp}var answer=options.findIndex(function(option){return option.correct});module.quiz.push({question:row[offset],options:options.map(function(option){return option.text}),answer:answer})})});if(module.quiz.length<30)throw new Error("El módulo "+module.number+" tiene menos de 30 preguntas")});
   if(data.modules.reduce(function(total,module){return total+module.quiz.length},0)<50)throw new Error("El banco no tiene suficientes preguntas para el examen final");
   window.courseModules=data.modules;render(data.modules);renderFinalExam(data.modules);data.modules.forEach(function(module,index){dynamicSearchItems.push({title:"Módulo "+module.number+" · "+module.title,content:module.lessons.join(" ")+" "+module.quiz.map(function(q){return q.question+" "+q.options.join(" ")}).join(" "),type:"course",section:"curso",index:index})})
  }).catch(function(error){console.error("Error al cargar el curso FOXSEC:",error);host.replaceChildren(textNode("p","No se pudo cargar el programa o el banco de preguntas. Comprueba tu conexión y recarga la página.","empty-state"))})
@@ -875,14 +888,21 @@ function extendResources(){
  resourceAdders.sistemas("Fedora Linux|Base|Distribución actual para estación de trabajo y servidor.;Rocky Linux|Servidor|Distribución empresarial compatible con ecosistemas RHEL.;AlmaLinux|Servidor|Distribución Linux empresarial comunitaria.;openSUSE Leap y Tumbleweed|Base|Opciones estables y rolling release de openSUSE.;Arch Linux|Base|Distribución rolling release para aprender administración Linux.;Alpine Linux|Contenedores|Sistema ligero usado en contenedores y dispositivos.;FreeBSD|Unix|Sistema Unix-like para redes, almacenamiento y seguridad.;OpenWrt|Redes|Firmware de router para laboratorio y redes domésticas.;OPNsense|Firewall|Firewall y router open source con documentación pública.;Windows Sandbox|Aislamiento|Entorno temporal de Windows disponible en ediciones compatibles.;Windows Server Evaluation|Servidor|Evaluación oficial de Windows Server para laboratorio aislado.;Security Onion|Defensa|Plataforma de monitoreo y detección para laboratorios.;REMnux|Análisis|Linux de herramientas de análisis de malware en laboratorio aislado.");
  refreshStaticSearchIndex()
 }
-function loadCatalogsAndCourse(){initStudyAccessibility();loadCatalogs();initCourse();renderLanguageGuide();extendResources()}
-loadCatalogsAndCourse();
+function initApplication(){initStudyAccessibility();initCourse();renderLanguageGuide();extendResources()}
+initApplication();
 function closeSearch(){searchResults.hidden=true;globalSearch.setAttribute("aria-expanded","false")}
 function runGlobalSearch(){refreshStaticSearchIndex();var q=globalSearch.value.trim().toLocaleLowerCase("es");searchResults.replaceChildren();if(!q){closeSearch();return}
+ if(!catalogSearchChecked&&!catalogSearchPromise){
+  catalogSearchChecked=true;
+  catalogSearchError=false;
+  catalogSearchPromise=Promise.all([loadToolCatalog().then(function(records){return records!==null}),loadGlossaryCatalog().then(function(records){return records!==null})]).then(function(results){
+   catalogSearchError=results.indexOf(false)>-1;catalogSearchPromise=null;if(globalSearch.value.trim())runGlobalSearch()
+  })
+ }
  var staticMatches=searchIndex.filter(function(el){return el.textContent.toLocaleLowerCase("es").indexOf(q)>-1}).map(function(el){return {element:el}});
  var catalogMatches=dynamicSearchItems.filter(function(item){return(item.title+" "+item.content).toLocaleLowerCase("es").indexOf(q)>-1}).slice(0,8).map(function(item){return {record:item}});
  var matches=staticMatches.concat(catalogMatches).slice(0,8);
- if(!matches.length){var empty=document.createElement("div");empty.className="search-empty";empty.textContent="No hay coincidencias. Prueba otra palabra.";searchResults.appendChild(empty)}
+ if(!matches.length&&!catalogSearchPromise&&!catalogSearchError){var empty=document.createElement("div");empty.className="search-empty";empty.textContent="No hay coincidencias. Prueba otra palabra.";searchResults.appendChild(empty)}
  else matches.forEach(function(match){
   var button=document.createElement("button");button.type="button";button.setAttribute("role","option");
   var name=document.createElement("strong"),context=document.createElement("small");
@@ -890,6 +910,7 @@ function runGlobalSearch(){refreshStaticSearchIndex();var q=globalSearch.value.t
   else{var item=match.record;button.dataset.dynamicType=item.type;button.dataset.section=item.section;button.dataset.entryIndex=item.index;name.textContent=item.title;context.textContent=item.section==="herramientas"?"Catálogo de herramientas":item.section==="glosario"?"Glosario":"Curso interactivo"}
   button.append(name,context);searchResults.appendChild(button)
  });
+ if(catalogSearchPromise||catalogSearchError){var status=document.createElement("div");status.className="search-empty";status.setAttribute("role","status");status.textContent=catalogSearchPromise?"Buscando también en los catálogos…":"No se pudieron cargar todos los catálogos. Los resultados pueden estar incompletos; recarga la página para volver a intentarlo.";searchResults.appendChild(status)}
  searchResults.hidden=false;globalSearch.setAttribute("aria-expanded","true")
 }
 globalSearch.addEventListener("input",runGlobalSearch);globalSearch.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();globalSearch.blur()}});
@@ -911,6 +932,7 @@ searchResults.addEventListener("click",function(e){
 });
 document.addEventListener("click",function(e){if(!e.target.closest(".global-search"))closeSearch()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSearch()});
+showView(decodeURIComponent(location.hash.slice(1))||"inicio",false);requestAnimationFrame(function(){updateIndicator(document.body.dataset.view||"inicio")});
 var up=document.createElement("a");up.className="up";up.href="#inicio";up.id="top-link";up.setAttribute("aria-label","Volver al inicio");up.textContent="↑";document.body.appendChild(up);
 </script>
 </body>
