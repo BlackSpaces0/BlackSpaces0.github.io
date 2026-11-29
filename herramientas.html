@@ -57,15 +57,19 @@ ul.tips li{margin-bottom:4px}
 .prog{color:var(--muted);margin:0 0 6px}
 footer{max-width:860px;margin:0 auto;padding:26px 20px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link:focus{position:fixed;left:12px;top:12px;z-index:20;width:auto;height:auto;margin:0;padding:10px 16px;overflow:visible;clip:auto;white-space:normal;background:var(--accent);color:var(--bg);border-radius:999px;font-weight:700}
+@media(max-width:650px){.nav-in a,button,input[type=password],input[type=text]{min-height:44px}}
 </style>
 </head>
 <body>
+<a class="skip-link visually-hidden" href="#contenido">Saltar al contenido</a>
 <header class="nav"><nav class="nav-in" aria-label="Principal">
   <strong>Ciberseguridad en español</strong>
   <a href="index.html">Inicio</a><a href="#contrasenas">Contraseñas</a><a href="#phishing">Quiz de phishing</a>
 </nav></header>
 
-<main>
+<main id="contenido" tabindex="-1">
 <div class="hero">
   <h1>Dos herramientas para practicar seguridad.</h1>
   <p>Funcionan en tu navegador. No envían ni guardan nada: todo se calcula en tu equipo.</p>
@@ -92,7 +96,7 @@ footer{max-width:860px;margin:0 auto;padding:26px 20px 50px;border-top:1px solid
 <section id="phishing">
   <h2>Quiz de phishing</h2>
   <p class="lead">Lee cada mensaje y decide si es un engaño o es legítimo. Al responder, verás qué señales debías mirar.</p>
-  <div class="box" id="quiz"></div>
+  <div class="box" id="quiz" aria-live="polite"></div>
 </section>
 </main>
 
@@ -165,7 +169,7 @@ footer{max-width:860px;margin:0 auto;padding:26px 20px 50px;border-top:1px solid
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
   function mostrar(){
     if(i>=preguntas.length){
-      quiz.innerHTML='<p class="level">Terminaste: '+puntos+' de '+preguntas.length+' correctas.</p><p class="stats">'+(puntos>=5?'Muy bien. Ya identificas las señales principales.':'Repasa las explicaciones y vuelve a intentarlo.')+' Regla útil: si hay prisa, miedo o un premio, detente y verifica por otro canal.</p><button type="button" class="main" id="otra">Intentar de nuevo</button>';
+      quiz.innerHTML='<p class="level" role="status" aria-live="polite">Terminaste: '+puntos+' de '+preguntas.length+' correctas.</p><p class="stats">'+(puntos>=5?'Muy bien. Ya identificas las señales principales.':'Repasa las explicaciones y vuelve a intentarlo.')+' Regla útil: si hay prisa, miedo o un premio, detente y verifica por otro canal.</p><button type="button" class="main" id="otra">Intentar de nuevo</button>';
       document.getElementById('otra').addEventListener('click',function(){i=0;puntos=0;mostrar();});
       return;
     }

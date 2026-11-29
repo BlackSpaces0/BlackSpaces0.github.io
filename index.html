@@ -338,6 +338,11 @@ main{max-width:1100px}
 @media(max-width:900px){.hero-hub .big{grid-column:span 7}.hero-hub .side{grid-column:span 5}.hero-copy{width:66%;padding-left:30px}.monitor.hero-art{width:min(30%,220px);right:18px}}
 @media(max-width:650px){.hero-hub .big,.hero-hub .side{grid-column:span 12}.hero-hub .big{min-height:390px;border-radius:28px 68px 28px 28px}.hero-copy{width:64%;padding:28px 0 28px 24px}.hero-copy h1{font-size:clamp(2.8rem,12vw,4.2rem)}.hero-copy p{max-width:34ch;font-size:1rem}.monitor.hero-art{width:min(26%,150px);right:14px}.hero-hub .side{grid-template-columns:1fr 1fr}.hero-hub .safe{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){.glitch::before,.glitch::after{display:none}.hero-hub .btn{transition:none}}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+small,.tag,.hero-kicker,.hero-hub .safe b,.language-badge,.catalog-card a,.catalog-card details summary,.catalog-card details div,.module-progress,.cmd span,.search-empty,.bar nav a,.global-search input,.tile small{font-size:max(14px,.875rem)}
+.visual-card-label{color:#f0dee6}
+@media(max-width:650px){.bar nav a,.global-search input,button,select,input[type=password],input[type=text],input[type=search],summary,.quiz-answer,.lesson-row label{min-height:44px}.visual-card,.tile,.btn,.resource-link,.back-link,.section-back,.up,.brand-link{min-height:44px}.catalog-card a{display:inline-flex;align-items:center}.search-results button{min-height:44px}}
+@media(max-width:650px){a:not([class]){padding-block:10px}footer a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body data-view="home">
@@ -357,11 +362,12 @@ main{max-width:1100px}
 </nav>
 <div class="global-search">
 <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/></svg></span>
-<input id="global-search" type="search" placeholder="Buscar recursos…" aria-label="Buscar en todo FOXSEC" aria-controls="search-results" aria-expanded="false" autocomplete="off">
-<div id="search-results" class="search-results" role="listbox" aria-label="Resultados de búsqueda" hidden></div>
+<label class="visually-hidden" for="global-search">Buscar en todo FOXSEC</label>
+<input id="global-search" type="search" placeholder="Buscar recursos…" aria-controls="search-results" autocomplete="off">
+<div id="search-results" class="search-results" role="region" aria-live="polite" aria-label="Resultados de búsqueda" hidden></div>
 </div>
 </header>
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 <div class="home-dashboard" id="inicio">
 <div class="hero hero-hub">
  <div class="card big"><div class="hero-copy"><span class="hero-kicker">&gt; ciberseguridad_en_español</span><h1><span class="glitch" data-text="FOXSEC">FOXSEC</span></h1><p>Aprende. Practica. Protege. Explora ciberseguridad desde cero, practica en laboratorios seguros y construye tu portafolio técnico.</p><a class="btn" href="#ruta">Explorar la ruta</a><a class="btn t" href="#herramientas">Ver herramientas</a></div><div class="monitor hero-art" role="img" aria-label="Mascota original de FOXSEC: un zorro pixelado"><img src="assets/foxsec-mascot.svg" alt=""></div></div>
@@ -369,8 +375,8 @@ main{max-width:1100px}
 </div>
 <div class="hub-section-title"><h2>Explora FOXSEC</h2><p>Entra en una sección para abrir su vista completa.</p></div>
 <div class="featured-visuals" aria-label="Áreas destacadas">
-<a class="visual-card visual-card-tools" href="#herramientas"><img src="assets/scene-lab.svg" alt="Laboratorio de ciberseguridad con servidores, terminal y la mascota de FOXSEC" width="960" height="320" loading="lazy"><span class="visual-card-label">Herramientas y laboratorios</span></a>
-<a class="visual-card visual-card-study" href="#estudio"><img src="assets/scene-study.svg" alt="Espacio de estudio con laptop con código, libros y la mascota de FOXSEC" width="960" height="320" loading="lazy"><span class="visual-card-label">Estudia a tu ritmo</span></a>
+<a class="visual-card visual-card-tools" href="#herramientas"><img src="assets/scene-lab.svg" alt="Laboratorio de ciberseguridad con servidores, terminal y la mascota de FOXSEC" width="960" height="320" loading="lazy" decoding="async"><span class="visual-card-label">Herramientas y laboratorios</span></a>
+<a class="visual-card visual-card-study" href="#estudio"><img src="assets/scene-study.svg" alt="Espacio de estudio con laptop con código, libros y la mascota de FOXSEC" width="960" height="320" loading="lazy" decoding="async"><span class="visual-card-label">Estudia a tu ritmo</span></a>
 </div>
 <div class="tiles" id="tiles"></div>
 <div class="home-about"><div><h2>Una biblioteca para aprender con responsabilidad</h2><p>FOXSEC reúne rutas, herramientas, recursos, certificaciones y referencias para que avances paso a paso. Practica siempre en entornos autorizados.</p></div><a class="btn" href="#about">Conoce el proyecto</a></div>
@@ -600,7 +606,7 @@ var LINKS={
 function resourceHref(name,category,id){var key=name.toLowerCase();if(id=="youtube")return "https://www.youtube.com/results?search_query="+encodeURIComponent(name+" ciberseguridad");if(id=="cine")return "https://www.imdb.com/find/?q="+encodeURIComponent(name);if(LINKS[key])return LINKS[key];if(id=="libros")return "https://books.google.com/books?q="+encodeURIComponent(name);return "https://www.google.com/search?q="+encodeURIComponent(name+" "+category+" sitio oficial")}
 var resourceAdders={};
 function fx(id,s){var d=s.split(/;(?=[^;|]+\|[^;|]+\|)/).map(function(x){return x.split("|")}),cs=["Todo"],cur="Todo",query="",el=$(id),sectionId=el.closest("section").id,label=el.closest("section").querySelector("h2").textContent;d.forEach(function(p){if(cs.indexOf(p[1])<0)cs.push(p[1])});
-el.innerHTML='<div class="resource-tools"><input type="search" aria-label="Buscar en '+E(label)+'" placeholder="Buscar por nombre o categoría…"><div class="chips" role="group" aria-label="Filtrar por categoría"></div></div><div class="grid"></div>';var tools=el.firstChild,search=tools.querySelector("input"),ch=tools.querySelector(".chips"),gr=el.lastChild;
+el.innerHTML='<div class="resource-tools"><label class="visually-hidden" for="resource-search-'+E(sectionId)+'">Buscar en '+E(label)+'</label><input id="resource-search-'+E(sectionId)+'" type="search" placeholder="Buscar por nombre o categoría…"><div class="chips" role="group" aria-label="Filtrar por categoría"></div></div><div class="grid"></div>';var tools=el.firstChild,search=tools.querySelector("input"),ch=tools.querySelector(".chips"),gr=el.lastChild;
 ch.innerHTML=cs.map(function(c){return '<button type="button" class="chip" aria-pressed="'+(c==cur)+'">'+c+'</button>'}).join("");
 function r(){ch.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.textContent==cur)});var matches=d.filter(function(p){return(cur=="Todo"||p[1]==cur)&&p.join(" ").toLowerCase().indexOf(query)>-1}),action=sectionId=="youtube"?"Buscar canal en YouTube":sectionId=="libros"?"Buscar libro":sectionId=="cine"?"Ver ficha":sectionId=="certs"?"Ver certificación":sectionId=="insignias"?"Abrir plataforma":"Abrir recurso";gr.innerHTML=matches.length?matches.map(function(p){var href=resourceHref(p[0],p[1],sectionId);return '<article class="item"><span class="tag c'+(cs.indexOf(p[1])%4)+'">'+E(p[1])+'</span><h3>'+E(p[0])+'</h3><p>'+E(p[2])+'</p><a class="resource-link" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+action+': '+E(p[0])+'">'+action+' <span aria-hidden="true">↗</span></a></article>'}).join(""):'<p class="resource-empty">No hay resultados. Prueba otra búsqueda o categoría.</p>'}
 search.addEventListener("input",function(){query=search.value.toLowerCase().trim();r()});ch.addEventListener("click",function(e){if(e.target.tagName=="BUTTON"){cur=e.target.textContent;r()}});resourceAdders[sectionId]=function(source){var additions=source.split(/;(?=[^;|]+\|[^;|]+\|)/).filter(Boolean).map(function(x){return x.split("|")});d=d.concat(additions);d.forEach(function(p){if(cs.indexOf(p[1])<0)cs.push(p[1])});ch.innerHTML=cs.map(function(c){return '<button type="button" class="chip" aria-pressed="'+(c==cur)+'">'+E(c)+'</button>'}).join("");r()};r()}
@@ -626,7 +632,7 @@ var detailSections=[].slice.call(document.querySelectorAll("#contenido > section
 detailSections.forEach(function(s){s.classList.add("detail-section");var back=document.createElement("a");back.className="section-back";back.href="#inicio";back.textContent="← Volver al inicio";s.appendChild(back)});
 var routeNav={inicio:"inicio",ruta:"ruta",estudio:"ruta",curso:"ruta",herramientas:"herramientas",glosario:"glosario",referencias:"herramientas",recursos:"recursos",sistemas:"recursos",lenguajes:"recursos",youtube:"recursos",arquitectura:"recursos",comunidad:"recursos",libros:"recursos",cine:"recursos",videojuegos:"recursos",certs:"recursos",insignias:"recursos",legal:"legal",about:"inicio"};
 var navLinks=[].slice.call(document.querySelectorAll(".bar nav a[data-route]")),indicator=$("nav-indicator"),detailContext=$("detail-context"),detailToolbar=$("detail-toolbar");
-function updateIndicator(id){var target=routeNav[id]||"inicio",link=document.querySelector('.bar nav a[data-route="'+target+'"]'),nav=document.querySelector(".bar nav");navLinks.forEach(function(a){var active=a.dataset.route===target;a.classList.toggle("on",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(link&&indicator){indicator.style.width=link.offsetWidth+"px";indicator.style.transform="translateX("+link.offsetLeft+"px)";if(target==="inicio")nav.scrollLeft=0;else nav.scrollTo({left:Math.max(0,link.offsetLeft-30),behavior:"smooth"})}}
+function updateIndicator(id){var target=routeNav[id]||"inicio",link=document.querySelector('.bar nav a[data-route="'+target+'"]'),nav=document.querySelector(".bar nav");navLinks.forEach(function(a){var active=a.dataset.route===target;a.classList.toggle("on",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(link&&indicator){indicator.style.width=link.offsetWidth+"px";indicator.style.transform="translateX("+link.offsetLeft+"px)";if(target==="inicio")nav.scrollLeft=0;else nav.scrollTo({left:Math.max(0,link.offsetLeft-30),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 function showView(id,scroll){var home=id==="inicio"||!document.getElementById(id)||!document.getElementById(id).classList.contains("detail-section");id=home?"inicio":id;document.body.dataset.view=id;document.querySelector(".home-dashboard").hidden=!home;detailSections.forEach(function(s){var active=!home&&s.id===id;s.classList.toggle("active",active);s.hidden=!active});detailToolbar.classList.toggle("visible",!home);var title=!home&&document.querySelector("#"+id+" > h2");detailContext.textContent=title?title.textContent:"";updateIndicator(id);if(id==="herramientas")loadToolCatalog();if(id==="glosario")loadGlossaryCatalog();if(scroll)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function readRoute(){var route=decodeURIComponent(location.hash.slice(1))||"inicio";showView(route,route!==(document.body.dataset.view||"home"))}
 window.addEventListener("hashchange",readRoute);window.addEventListener("resize",function(){updateIndicator(document.body.dataset.view||"inicio")});
@@ -638,7 +644,7 @@ function refreshStaticSearchIndex(){
 }
 var dynamicSearchItems=[],toolRecords=[],glossaryRecords=[],toolCatalogPromise=null,glossaryCatalogPromise=null,catalogSearchPromise=null,catalogSearchChecked=false,catalogSearchError=false;
 function textNode(tag,text,className){var node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node}
-function setCatalogStatus(id,message,role){var host=$(id),status=textNode("p",message,"empty-state");status.setAttribute("role",role||"status");status.setAttribute("aria-live","polite");host.replaceChildren(status)}
+function setCatalogStatus(id,message){var host=$(id),status=textNode("p",message,"empty-state");status.setAttribute("role","status");status.setAttribute("aria-live","polite");host.replaceChildren(status)}
 function safeExternalLink(href,label){try{var u=new URL(href);if(u.protocol!=="https:"&&u.protocol!=="http:")return null;var a=textNode("a",label);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return a}catch(e){return null}}
 function catalogCard(title,description,labels,linkText,href,sourceLabel,sourceUrl,extra){
  var card=document.createElement("article");card.className="catalog-card";
@@ -665,11 +671,13 @@ var toolSourceUrls={"sbilly/awesome-security":"https://github.com/sbilly/awesome
 function renderToolCatalog(){
  var host=$("tool-catalog");host.replaceChildren();
  var controls=document.createElement("div");controls.className="catalog-controls";
- var search=document.createElement("input");search.type="search";search.placeholder="Buscar herramienta, categoría o fuente…";search.setAttribute("aria-label","Buscar en las herramientas");
- var category=document.createElement("select");category.setAttribute("aria-label","Filtrar herramientas por categoría");
+ var searchLabel=textNode("label","Buscar en las herramientas","visually-hidden");searchLabel.htmlFor="tool-search";
+ var search=document.createElement("input");search.id="tool-search";search.type="search";search.placeholder="Buscar herramienta, categoría o fuente…";
+ var categoryLabel=textNode("label","Filtrar herramientas por categoría","visually-hidden");categoryLabel.htmlFor="tool-category";
+ var category=document.createElement("select");category.id="tool-category";
  var categories=["Todas"].concat(Array.from(new Set(toolRecords.map(function(t){return t.category}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,"es")}));
  categories.forEach(function(value){var option=textNode("option",value);option.value=value;category.appendChild(option)});
- controls.append(search,category);host.appendChild(controls);
+ controls.append(searchLabel,search,categoryLabel,category);host.appendChild(controls);
  var summary=textNode("p","","catalog-summary");var grid=document.createElement("div");grid.className="catalog-grid";var pager=document.createElement("div");pager.className="catalog-pager";
  var previous=textNode("button","Anterior");previous.type="button";var next=textNode("button","Siguiente");next.type="button";pager.append(previous,next);host.append(summary,grid,pager);
  var page=0,pageSize=36;
@@ -694,13 +702,16 @@ var glossarySourceUrls={INCIBE:"https://www.incibe.es/ciudadania/formacion/glosa
 function renderGlossaryCatalog(){
  var host=$("glossary-catalog");host.replaceChildren();
  var controls=document.createElement("div");controls.className="catalog-controls";
- var search=document.createElement("input");search.type="search";search.placeholder="Buscar término o definición…";search.setAttribute("aria-label","Buscar en el glosario");
- var language=document.createElement("select");language.setAttribute("aria-label","Filtrar por idioma original");
+ var searchLabel=textNode("label","Buscar en el glosario","visually-hidden");searchLabel.htmlFor="glossary-search";
+ var search=document.createElement("input");search.id="glossary-search";search.type="search";search.placeholder="Buscar término o definición…";
+ var languageLabel=textNode("label","Filtrar por idioma original","visually-hidden");languageLabel.htmlFor="glossary-language";
+ var language=document.createElement("select");language.id="glossary-language";
  [["all","Todos los idiomas"],["es","Español original"],["en","Inglés original"]].forEach(function(item){var o=textNode("option",item[1]);o.value=item[0];language.appendChild(o)});
- var category=document.createElement("select");category.setAttribute("aria-label","Filtrar por categoría");
+ var categoryLabel=textNode("label","Filtrar por categoría","visually-hidden");categoryLabel.htmlFor="glossary-category";
+ var category=document.createElement("select");category.id="glossary-category";
  var categories=["Todas"].concat(Array.from(new Set(glossaryRecords.map(function(g){return g.category}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,"es")}));
  categories.forEach(function(value){var option=textNode("option",value);option.value=value;category.appendChild(option)});
- controls.append(search,language,category);host.appendChild(controls);
+ controls.append(searchLabel,search,languageLabel,language,categoryLabel,category);host.appendChild(controls);
  var summary=textNode("p","","catalog-summary");var grid=document.createElement("div");grid.className="catalog-grid";var pager=document.createElement("div");pager.className="catalog-pager";
  var previous=textNode("button","Anterior");previous.type="button";var next=textNode("button","Siguiente");next.type="button";pager.append(previous,next);host.append(summary,grid,pager);
  var page=0,pageSize=50;
@@ -734,7 +745,7 @@ function loadToolCatalog(){
   $("n1").textContent=toolRecords.length;addDynamicRecords(toolRecords,"tool","herramientas");renderToolCatalog();return toolRecords
  }).catch(function(error){
   console.error("Error al cargar el catálogo de herramientas FOXSEC:",error);
-  setCatalogStatus("tool-catalog","No se pudo cargar el catálogo de herramientas. Comprueba tu conexión y recarga la página para volver a intentarlo.","alert");return null
+  setCatalogStatus("tool-catalog","No se pudo cargar el catálogo de herramientas. Comprueba tu conexión y recarga la página para volver a intentarlo.");return null
  });
  return toolCatalogPromise
 }
@@ -747,7 +758,7 @@ function loadGlossaryCatalog(){
   $("n2").textContent=glossaryRecords.length;addDynamicRecords(glossaryRecords,"glossary","glosario");renderGlossaryCatalog();return glossaryRecords
  }).catch(function(error){
   console.error("Error al cargar el glosario FOXSEC:",error);
-  setCatalogStatus("glossary-catalog","No se pudo cargar el glosario. Comprueba tu conexión y recarga la página para volver a intentarlo.","alert");return null
+  setCatalogStatus("glossary-catalog","No se pudo cargar el glosario. Comprueba tu conexión y recarga la página para volver a intentarlo.");return null
  });
  return glossaryCatalogPromise
 }
@@ -796,7 +807,7 @@ function initCourse(){
    field.replaceChildren(textNode("legend",(current+1)+". "+(item.module?"["+item.module+"] ":"")+item.question));
    item.options.forEach(function(option,index){var label=textNode("label","","quiz-answer"),radio=document.createElement("input");radio.type="radio";radio.name=config.id+"-"+current;radio.value=index;radio.checked=answers[current]===index;radio.disabled=graded;label.append(radio,document.createTextNode(String.fromCharCode(65+index)+". "+option));field.appendChild(label);radio.addEventListener("change",function(){answers[current]=index;answeredLabel.textContent=" · Respondidas: "+answers.filter(function(answer){return answer!==null}).length})});
    previous.disabled=current===0;next.hidden=current===questions.length-1;grade.hidden=current!==questions.length-1;
-   if(graded){var selected=answers[current],correct=selected===item.answer,feedback=selected===null?"Sin responder. ":"";feedback+=correct?"¡Correcto! ":selected===null?"":"Respuesta correcta: ";if(!correct)feedback+=item.options[item.answer]+".";field.appendChild(textNode("p",feedback+(item.explanation?" "+item.explanation:""),"quiz-feedback"));grade.hidden=false;grade.textContent="Reiniciar"}
+   if(graded){var selected=answers[current],correct=selected===item.answer,feedback=selected===null?"Sin responder. ":"";feedback+=correct?"¡Correcto! ":selected===null?"":"Respuesta correcta: ";if(!correct)feedback+=item.options[item.answer]+".";var feedbackNode=textNode("p",feedback+(item.explanation?" "+item.explanation:""),"quiz-feedback");feedbackNode.setAttribute("role","status");feedbackNode.setAttribute("aria-live","polite");field.appendChild(feedbackNode);grade.hidden=false;grade.textContent="Reiniciar"}
    else grade.textContent="Calificar"
   }
   function begin(){
@@ -849,7 +860,7 @@ function initCourse(){
   data.modules.forEach(function(module){var rows=bank[String(module.number)];if(!Array.isArray(rows))throw new Error("Falta el banco de preguntas del módulo "+module.number);rows.forEach(function(row,rowIndex){if(!Array.isArray(row)||row.length!==8||row.some(function(value){return typeof value!=="string"}))throw new Error("Pregunta inválida en módulo "+module.number+", fila "+(rowIndex+1));[0,4].forEach(function(offset){var options=[{text:row[offset+1],correct:true},{text:row[offset+2],correct:false},{text:row[offset+3],correct:false}];for(var i=options.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),temp=options[i];options[i]=options[j];options[j]=temp}var answer=options.findIndex(function(option){return option.correct});module.quiz.push({question:row[offset],options:options.map(function(option){return option.text}),answer:answer})})});if(module.quiz.length<30)throw new Error("El módulo "+module.number+" tiene menos de 30 preguntas")});
   if(data.modules.reduce(function(total,module){return total+module.quiz.length},0)<50)throw new Error("El banco no tiene suficientes preguntas para el examen final");
   window.courseModules=data.modules;render(data.modules);renderFinalExam(data.modules);data.modules.forEach(function(module,index){dynamicSearchItems.push({title:"Módulo "+module.number+" · "+module.title,content:module.lessons.join(" ")+" "+module.quiz.map(function(q){return q.question+" "+q.options.join(" ")}).join(" "),type:"course",section:"curso",index:index})})
- }).catch(function(error){console.error("Error al cargar el curso FOXSEC:",error);host.replaceChildren(textNode("p","No se pudo cargar el programa o el banco de preguntas. Comprueba tu conexión y recarga la página.","empty-state"))})
+ }).catch(function(error){console.error("Error al cargar el curso FOXSEC:",error);var message=textNode("p","No se pudo cargar el programa o el banco de preguntas. Comprueba tu conexión y recarga la página.","empty-state");message.setAttribute("role","status");message.setAttribute("aria-live","polite");host.replaceChildren(message)})
 }
 function renderLanguageGuide(){
  var entries=[
@@ -890,7 +901,7 @@ function extendResources(){
 }
 function initApplication(){initStudyAccessibility();initCourse();renderLanguageGuide();extendResources()}
 initApplication();
-function closeSearch(){searchResults.hidden=true;globalSearch.setAttribute("aria-expanded","false")}
+function closeSearch(){searchResults.hidden=true}
 function runGlobalSearch(){refreshStaticSearchIndex();var q=globalSearch.value.trim().toLocaleLowerCase("es");searchResults.replaceChildren();if(!q){closeSearch();return}
  if(!catalogSearchChecked&&!catalogSearchPromise){
   catalogSearchChecked=true;
@@ -904,14 +915,14 @@ function runGlobalSearch(){refreshStaticSearchIndex();var q=globalSearch.value.t
  var matches=staticMatches.concat(catalogMatches).slice(0,8);
  if(!matches.length&&!catalogSearchPromise&&!catalogSearchError){var empty=document.createElement("div");empty.className="search-empty";empty.textContent="No hay coincidencias. Prueba otra palabra.";searchResults.appendChild(empty)}
  else matches.forEach(function(match){
-  var button=document.createElement("button");button.type="button";button.setAttribute("role","option");
+  var button=document.createElement("button");button.type="button";
   var name=document.createElement("strong"),context=document.createElement("small");
   if(match.element){var el=match.element,section=el.closest(".detail-section"),heading=el.querySelector("h3,summary,code,strong")||el;button.dataset.target=el.id;name.textContent=heading.textContent.trim().slice(0,90);context.textContent=(section.querySelector("h2")||section).textContent.trim().slice(0,70)}
   else{var item=match.record;button.dataset.dynamicType=item.type;button.dataset.section=item.section;button.dataset.entryIndex=item.index;name.textContent=item.title;context.textContent=item.section==="herramientas"?"Catálogo de herramientas":item.section==="glosario"?"Glosario":"Curso interactivo"}
   button.append(name,context);searchResults.appendChild(button)
  });
  if(catalogSearchPromise||catalogSearchError){var status=document.createElement("div");status.className="search-empty";status.setAttribute("role","status");status.textContent=catalogSearchPromise?"Buscando también en los catálogos…":"No se pudieron cargar todos los catálogos. Los resultados pueden estar incompletos; recarga la página para volver a intentarlo.";searchResults.appendChild(status)}
- searchResults.hidden=false;globalSearch.setAttribute("aria-expanded","true")
+ searchResults.hidden=false
 }
 globalSearch.addEventListener("input",runGlobalSearch);globalSearch.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSearch();globalSearch.blur()}});
 searchResults.addEventListener("click",function(e){
@@ -923,7 +934,7 @@ searchResults.addEventListener("click",function(e){
   }else if(sectionId==="herramientas"){
    var toolSearch=$("tool-catalog").querySelector('input[type="search"]'),toolCategory=$("tool-catalog").querySelector("select");toolCategory.value="Todas";toolSearch.value=toolRecords[index].name;toolCategory.dispatchEvent(new Event("change"));toolSearch.dispatchEvent(new Event("input"));target=$("tool-catalog").querySelector('[data-catalog-index="'+index+'"]')
   }else{
-   var glossarySearch=$("glossary-catalog").querySelector('input[type="search"]'),glossaryLanguage=$("glossary-catalog").querySelector('select[aria-label="Filtrar por idioma original"]'),glossaryCategory=$("glossary-catalog").querySelector('select[aria-label="Filtrar por categoría"]');glossarySearch.value=glossaryRecords[index].term;glossaryLanguage.value="all";glossaryCategory.value="Todas";glossaryLanguage.dispatchEvent(new Event("change"));glossarySearch.dispatchEvent(new Event("input"));target=$("glossary-catalog").querySelector('[data-catalog-index="'+index+'"]')
+   var glossarySearch=$("glossary-search"),glossaryLanguage=$("glossary-language"),glossaryCategory=$("glossary-category");glossarySearch.value=glossaryRecords[index].term;glossaryLanguage.value="all";glossaryCategory.value="Todas";glossaryLanguage.dispatchEvent(new Event("change"));glossarySearch.dispatchEvent(new Event("input"));target=$("glossary-catalog").querySelector('[data-catalog-index="'+index+'"]')
   }
   if(location.hash!=="#"+sectionId)location.hash=sectionId;showView(sectionId,false);
   setTimeout(function(){if(target)target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})},80);return
