@@ -182,10 +182,9 @@ main{max-width:1200px}
 .visual-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:180px;overflow:hidden;padding:22px;border:1px solid var(--outline-v);border-radius:26px;color:var(--on);text-decoration:none}
 .visual-card-tools{background:linear-gradient(135deg,var(--s2),var(--secc),var(--tc))}
 .visual-card-study{background:linear-gradient(135deg,var(--s1),var(--s2),var(--pc))}
-.visual-card:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,45,149,.14),transparent 58%),radial-gradient(circle at 82% 18%,rgba(182,242,60,.16),transparent 34%);pointer-events:none}
-.visual-card-icon{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;margin-bottom:12px;border:1px solid var(--outline-v);border-radius:18px;background:var(--bg);color:var(--t)}
-.visual-card-icon svg{width:34px;height:34px}
-.visual-card-label{position:relative;z-index:1;font-size:1.1rem;font-weight:800}
+.visual-card img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.visual-card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(9,10,16,.92),rgba(9,10,16,.48) 35%,transparent 78%),linear-gradient(135deg,rgba(255,45,149,.14),transparent 58%),radial-gradient(circle at 82% 18%,rgba(182,242,60,.16),transparent 34%);pointer-events:none}
+.visual-card-label{position:relative;z-index:2;font-size:1.1rem;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.9)}
 .tiles{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
 .tile{position:relative;min-height:128px;padding:18px;gap:10px;background:var(--s1);border:1px solid var(--s3);transition:transform .18s,background .18s,border-color .18s}
 .tile:hover{transform:translateY(-3px);border-color:var(--out)}
@@ -368,8 +367,8 @@ main{max-width:1100px}
 </div>
 <div class="hub-section-title"><h2>Explora FOXSEC</h2><p>Entra en una sección para abrir su vista completa.</p></div>
 <div class="featured-visuals" aria-label="Áreas destacadas">
-<a class="visual-card visual-card-tools" href="#herramientas"><span class="visual-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="assets/icons/icons.svg#tools"></use></svg></span><span class="visual-card-label">Herramientas y laboratorios</span></a>
-<a class="visual-card visual-card-study" href="#estudio"><span class="visual-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="assets/icons/icons.svg#book-open"></use></svg></span><span class="visual-card-label">Estudia a tu ritmo</span></a>
+<a class="visual-card visual-card-tools" href="#herramientas"><img src="assets/scene-lab.svg" alt="Laboratorio de ciberseguridad con servidores, terminal y la mascota de FOXSEC" width="960" height="320" loading="lazy"><span class="visual-card-label">Herramientas y laboratorios</span></a>
+<a class="visual-card visual-card-study" href="#estudio"><img src="assets/scene-study.svg" alt="Espacio de estudio con laptop con código, libros y la mascota de FOXSEC" width="960" height="320" loading="lazy"><span class="visual-card-label">Estudia a tu ritmo</span></a>
 </div>
 <div class="tiles" id="tiles"></div>
 <div class="home-about"><div><h2>Una biblioteca para aprender con responsabilidad</h2><p>FOXSEC reúne rutas, herramientas, recursos, certificaciones y referencias para que avances paso a paso. Practica siempre en entornos autorizados.</p></div><a class="btn" href="#about">Conoce el proyecto</a></div>
